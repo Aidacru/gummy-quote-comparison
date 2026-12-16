@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare two gummy supplement quotes by delivered cost per complete serving. Check leftover pieces and calculate the break-even bottle price.">
+<meta name="theme-color" content="#faf9f6">
+<title>Gummy Quote Comparison Calculator | Aidacru Buyer Tools</title>
+<link rel="canonical" href="https://aidacru.github.io/gummy-quote-comparison/">
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="stylesheet" href="styles.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap row">
+  <div class="brand"><a href="https://aidacru.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=buyer_tools&amp;utm_content=gummy_home" aria-label="Aidacru home">
+    <svg width="33" height="27" viewBox="0 0 36 28" aria-hidden="true"><path fill="#90bf28" d="M0 9C9 8 14 11 15 16L14 27C6 26 0 21 0 9Z"/><path fill="#4b9b1b" d="M16 27C15 12 21 1 36 1C37 19 30 27 16 27Z"/></svg>Aidacru</a><span>Buyer tools</span></div>
+  <button id="print" type="button" class="print"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7V2h10v5M5 15H2V7h16v8h-3M5 12h10v6H5zM14 9.5h1"/></svg>Print<span> worksheet</span></button>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div><p class="kicker">Supplement sourcing</p>
+    <h1>Gummy quote comparison</h1>
+    <p>A cheaper bottle can cost more per serving. Compare two quotes and find the price at which they break even.</p></div>
+    <img src="gummies.svg" alt="" width="210" height="128">
+  </div>
+  <noscript>This calculator needs JavaScript. You can still use the formulas below to compare quotes by hand.</noscript>
+  <div class="workspace">
+    <section class="inputs panel" aria-labelledby="inputs-title">
+      <div class="row"><h2 id="inputs-title">Bottle details</h2>
+        <button id="reset" type="button" class="reset"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4v5h5M3 9a7 7 0 1 1 1 5"/></svg>Reset example</button></div>
+      <p class="note">Illustrative prices in USD. Enter your own delivered costs.</p>
+      <table>
+        <thead><tr><td></td><th scope="col" id="a"><i></i>Quote A</th><th scope="col" id="b"><i></i>Quote B</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" id="price">Cost per bottle</th>
+            <td><label><span>$</span><input id="priceA" aria-labelledby="a price" type="number" min="0.01" max="100000" step="0.01" inputmode="decimal" value="10.00" required></label></td>
+            <td><label><span>$</span><input id="priceB" aria-labelledby="b price" type="number" min="0.01" max="100000" step="0.01" inputmode="decimal" value="9.00" required></label></td></tr>
+          <tr><th scope="row" id="pieces">Gummies per bottle</th>
+            <td><input id="piecesA" aria-labelledby="a pieces" type="number" min="1" max="10000" step="1" inputmode="numeric" value="120" required></td>
+            <td><input id="piecesB" aria-labelledby="b pieces" type="number" min="1" max="10000" step="1" inputmode="numeric" value="120" required></td></tr>
+          <tr><th scope="row" id="size">Gummies per serving</th>
+            <td><input id="sizeA" aria-labelledby="a size" type="number" min="1" max="10000" step="1" inputmode="numeric" value="4" required></td>
+            <td><input id="sizeB" aria-labelledby="b size" type="number" min="1" max="10000" step="1" inputmode="numeric" value="5" required></td></tr>
+          <tr class="totals"><th scope="row">Full servings</th><td id="fullA">—</td><td id="fullB">—</td></tr>
+          <tr class="leftovers"><th scope="row">Gummies left over</th><td id="leftA">—</td><td id="leftB">—</td></tr>
+        </tbody>
+      </table>
+      <p role="alert" id="error" hidden></p>
+      <label class="match"><input type="checkbox" id="same" checked><span>Assume the same ingredients and amounts per serving, with matching delivery terms.</span></label>
+    </section>
+    <section class="results panel" aria-labelledby="results-title">
+      <div class="row"><h2 id="results-title">Cost per full serving</h2><span class="unit">USD</span></div>
+      <div id="chart">
+        <div class="cost"><div class="row"><span>Quote A</span><b id="costA">—</b></div><div class="track"><div id="barA"></div></div></div>
+        <div class="cost"><div class="row"><span>Quote B</span><b id="costB">—</b></div><div class="track"><div id="barB"></div></div></div>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <p id="summary"></p>
+        <div id="breakEven" hidden>
+          <h3>Quote B break-even price</h3>
+          <p><strong id="target"></strong> <span>per bottle</span></p>
+          <p id="detail"></p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="privacy"><svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 9h12v9H4zM6 9V6a4 4 0 0 1 8 0v3M10 12v3"/></svg>Calculations run in this browser. The worksheet never sends or saves your entries.</div>
+  <section class="method" aria-labelledby="method-title">
+    <h2 id="method-title">How to read the numbers</h2>
+    <div class="steps">
+      <div><h3>Count full servings</h3><p>Divide pieces per bottle by pieces per serving and round down. A bottle of 122 gummies at five per serving gives 24 full servings and two extra pieces. Leftovers stay with each bottle.</p></div>
+      <div><h3>Compare like with like</h3><p>Divide delivered bottle cost by full servings. Include freight and allocate any setup fees across the same order size. Confirm the ingredient forms, amounts and testing scope with both suppliers.</p></div>
+      <div><h3>Find the break-even price</h3><p>Multiply A’s unrounded cost per serving by B’s full serving count. For example, $10 divided by 30 and multiplied by 24 gives $8. A $9 bottle would exceed that target.</p></div>
+    </div>
+    <a class="guide" href="https://aidacru.com/resources/bottles-pouches-or-stick-packs-comparing-packaging-costs-per-serving/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=buyer_tools&amp;utm_content=gummy_guide">Compare packaging costs across bottles, pouches and stick packs <span aria-hidden="true">↗</span></a>
+  </section>
+</main>
+<footer><div class="wrap row"><span>Aidacru Buyer Tools</span><a href="https://github.com/Aidacru/gummy-quote-comparison">Project source <span aria-hidden="true">↗</span></a></div></footer>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 144" fill="none">
+<defs>
+ <linearGradient id="side" x1=".2" y1=".1" x2=".75" y2=".95"><stop stop-color="#b496d8"/><stop offset=".55" stop-color="#945baf"/><stop offset=".86" stop-color="#764598"/><stop offset="1" stop-color="#a66cce"/></linearGradient>
+ <linearGradient id="top" x1=".24" y1="0" x2=".8" y2="1"><stop stop-color="#ead1fd"/><stop offset=".6" stop-color="#d3a9ef"/><stop offset="1" stop-color="#b48dda"/></linearGradient>
+ <linearGradient id="o" x1=".15" y1="0" x2=".8" y2="1"><stop stop-color="#ffb89e"/><stop offset=".6" stop-color="#fb8a69"/><stop offset=".9" stop-color="#e26555"/><stop offset="1" stop-color="#ff9c6e"/></linearGradient>
+ <linearGradient id="peach" x1="0" y1=".45" x2=".88" y2=".7"><stop stop-color="#ffdec0"/><stop offset="1" stop-color="#ffa888"/></linearGradient>
+ <pattern id="sugar" width="15" height="14" patternUnits="userSpaceOnUse"><path fill="#fff" fill-opacity=".65" d="M1 3l1-1 1 1-1 1zm7-1h1v1H8zM5 8h1v1H5zm6 3 1-1 1 1-1 1z"/><circle fill="#69284f" opacity=".25" cx="12" cy="5" r=".8"/><circle fill="white" opacity=".45" cx="2" cy="12" r=".75"/></pattern>
+ <filter id="blur" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+ <path id="gum" d="M5 32Q5 23 17 19L46 8Q55 4 65 9L89 21Q97 25 97 35V61Q97 71 88 75L57 88Q48 91 40 87L13 74Q5 70 5 61Z"/>
+ <path id="face" d="M8 32Q8 26 18 22L46 11Q55 7 64 12L87 23Q100 30 86 37L57 49Q48 53 40 49L15 37Q8 34 8 32Z"/>
+ <g id="detail"><path d="M49 55V82Q46 55 39 52L12 38Q8 36 8 33Q8 36 18 40L41 50Q47 53 57 50L86 38Q94 35 94 32Q94 37 87 40L59 52Z" fill="white" opacity=".45"/><path d="M13 30Q15 26 22 24L41 16" stroke="white" opacity=".72" stroke-width="3" stroke-linecap="round"/><use href="#gum" fill="url(#sugar)"/></g>
+</defs>
+<ellipse filter="url(#blur)" cx="135" cy="116" rx="71" ry="10" fill="#482b5b" opacity=".15"/>
+<g transform="translate(91 -3) rotate(13 50 50) scale(1.16)"><use href="#gum" fill="url(#side)"/><use href="#face" fill="url(#top)"/><use href="#detail"/></g>
+<g transform="translate(20 40) rotate(-12 50 50)"><use href="#gum" fill="url(#o)"/><use href="#face" fill="url(#peach)"/><use href="#detail"/></g>
+<path d="M45 18v17m-8-8h16m141 69v21m-10-10h20M64 7v10m-5-5h10" stroke="#835596" stroke-width="2" stroke-linecap="round"/>
+</svg>
